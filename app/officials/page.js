@@ -563,7 +563,8 @@ export default function Officials() {
     pollingPlaceUrl,
     registrationDeadline,
     votingWindow,
-    note
+    note,
+    transition
   } = result;
 
   // cd is 0 for at-large states and negative when the geocoder could not pin
@@ -735,6 +736,11 @@ export default function Officials() {
           title="Elections"
           lede="A primary decides who gets on the ballot. A general election fills the seat. Here is what is next where you live."
         >
+          {transition && (
+            <div className="empty-note transition-note">
+              <p>{transition}</p>
+            </div>
+          )}
           {elections.map((el) => (
             <div className="election-card" key={el.date + el.name}>
               <div className="election-date">
