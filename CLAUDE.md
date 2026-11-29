@@ -1,12 +1,12 @@
 # XUsDemocracy project brain
 
 <!-- STATUS:BEGIN -->
-**Updated:** 2026-09-22 · `fb46e2b`  
-**State:** Live at democracy.xusall.com. Address to representatives, nonpartisan, nothing stored. Early voting for all 50 states and DC, three election alert cards at the top of `/officials`, a polling place link for every state, and a multi-cycle election list (2026 and 2028) that survives 3 November.  
-**Last shipped:** "Appointed and Chosen" on `/officials` (Supreme Court, Cabinet, congressional leadership) is now three white cards matching `RepCard`'s visual language (`.branch-card`), each with a merged "Judicial / The Supreme Court"-style header instead of an uppercase eyebrow sitting above a separately-bordered `<details>`. The closing "Learn how the three branches fit together" line is now a real `.cta-link.cta-link-blue` button matching "Check or register to vote" and "Apple Calendar / Outlook" instead of a plain text link. Behavior unchanged, container and header only. Before that, a full bug pass across the whole codebase (two independent audits, one CSS/responsive, one functional/data/a11y), six commits. The two that mattered most: `lib/registration.js` compared a deadline's midnight against the current instant instead of the current day, so on the actual deadline day itself the site thought that deadline had already passed and jumped to the next election, two years out (Florida would have hit this 5 October 2026); and `lib/elections.js` filtered on server UTC midnight, dropping the Nov 3 general (and every evening primary) hours before polls actually closed in Pacific, Mountain, or Hawaii time. Both fixed. Also: the share-card image was missing from 55 of 57 pages (Next.js replaces rather than merges a page-level `openGraph`, confirmed against the built HTML) and is now on all of them; the API route's Census fallback was unreachable on a Census outage and a malformed request body could leak into logs, both fixed; every outbound fetch now has a timeout; `.ics` feeds are now RFC-5545-escaped. The Supreme Court and congressional leadership photos were pinned to the first text line instead of centered against the full block beside them, a specificity bug in an existing but silently-losing fix, now one line changed to actually win. Cabinet titles (not names) now link to their department's real homepage, 21 verified top-level `.gov` domains; person-level bio links were deliberately left out, not verifiable from this environment, and flagged as a follow-up. Color contrast: added `--blue-ink`/`--blue-fill` alongside the existing `--red-ink`/`--red-fill`, fixing body links, the CTA button, and the countdown block in both themes. Plus the drawer and portrait lightbox now trap focus and close on Escape properly, the hero wordmark no longer overflows below ~375px under font scaling, and a dozen smaller CSS bugs (rep-card dead space, drawer overflow, header centering, dead selectors).  
-**Missing:** 15 of the 51 polling links are not confirmed (list in the header of `lib/pollingplace.js`). Adrian chose to assume they work for now. Click NM and OK first: both returned 403 even in a real browser. Puerto Rico early voting (not in CEIR). Odd-year 2027 elections and 2028 primaries (not published yet). Legislator facts for eight 2-4-4 senates. Social link-preview caches (LinkedIn, Facebook/Instagram/WhatsApp) still hold the old dark share card until re-scraped by hand. The 21 Cabinet department links are homepage-level and verified; person-specific bio links need a human with a real browser to check each one, same open-item pattern as the polling links.  
+**Updated:** 2026-11-28 · `HEAD`  
+**State:** Live at democracy.xusall.com. Address to representatives, nonpartisan, nothing stored. Post-election mode for the 3 November 2026 general: the elections list shows the 2028 general, and governor cards for the 36 seats on the 2026 ballot name the winner and switch to them by themselves on the day they take office.  
+**Last shipped:** Post-election update (PR, not merged yet). `lib/governors.js` gained `ELECTED_2026`, the 36 winners from NGA's Gubernatorial Elections page, each cross-checked against AP calls reported by NBC and Fox. Until a winner takes office the card shows the sitting governor with a "Governor-elect" note, or "Re-elected" plus the next election year. Alaska and Hawaii switch on 7 December 2026, the rest on 1 February 2027. Before this, governor cards for those 36 seats said "Next election November 2026", in the past. `lib/elections.js` gained a dated post-election notice (4 Nov 2026 to 31 Jan 2027) on `/officials` and the 52 state pages saying the officials listed are the ones serving today, that new members of Congress take office 3 January 2027, and that results are official when each state certifies them. State page FAQs name the governor-elect. All 51 sitting governors re-matched against the live NGA roster on 28 Nov 2026.  
+**Missing:** Certification status per state was not checked; the cards say "official once the state certifies them" instead. New governors render a monogram until NGA headshots are added. 15 of 51 polling links unconfirmed (header of `lib/pollingplace.js`). Puerto Rico early voting. 2027 odd-year elections and 2028 primaries (not published). Legislator facts for eight 2-4-4 senates.  
 **Blocked:** Nothing on our side.  
-**Next:** Adrian clicks the NM and OK polling links, and the other unconfirmed ones when convenient. Re-scrape democracy.xusall.com in LinkedIn's Post Inspector and Facebook's Sharing Debugger so the new light share card replaces the cached dark one (Adrian has to be signed in; not something Claude can do). Week of 9 November: re-verify all 50 governors against NGA. January 2027: re-check congressional leadership (the newly added leadership photos ride along with that check, since they come from the same bioguide lookup).
+**Next:** February 2027: fold `ELECTED_2026` into `GOVERNORS` with NGA headshots and `nextElection` 2030 (2028 for NH and VT). January 2027: re-check congressional leadership for the 120th Congress. Adrian still has the NM and OK polling links and the social-preview re-scrape.
 <!-- STATUS:END -->
 
 Read this first. It records what the project is, where every piece of data comes
@@ -58,7 +58,7 @@ own `localStorage` and never leaves the browser.
 | Senators + House rep | `lib/federal.js` | [@unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) | **Live**, 24h cache | Self-maintaining. Community-run, usually updated within days of a change. |
 | Congressional photos | `lib/federal.js` | unitedstates/images | **Live** | Self-maintaining. New members lag by weeks. |
 | State legislators | `lib/geocodio.js` | Geocodio → OpenStates | **Live** *(needs `GEOCODIO_API_KEY`)* | Self-maintaining. Free tier = 2,500 lookups/day. |
-| **Governors** | `lib/governors.js` | [NGA roster](https://www.nga.org/governors/) | **STATIC, hand-maintained** | **After every gubernatorial election and any mid-term succession.** Most volatile thing here. |
+| **Governors** | `lib/governors.js` | [NGA roster](https://www.nga.org/governors/) | **STATIC, hand-maintained** | **After every gubernatorial election and any mid-term succession.** Most volatile thing here. 2026 winners live in `ELECTED_2026` ([NGA elections page](https://www.nga.org/governors/elections/), checked 28 Nov 2026) and take over the card by date; fold them into `GOVERNORS` in Feb 2027. |
 | Governor photos | `lib/governors.js` | NGA headshots, hotlinked | Static URLs | If NGA moves a file. `RepCard` falls back to a monogram on image error, so it degrades quietly. |
 | **President, Cabinet, SCOTUS** | `lib/national.js` | [whitehouse.gov](https://www.whitehouse.gov/administration/the-cabinet/), [supremecourt.gov](https://www.supremecourt.gov/about/biographies.aspx) | **STATIC, hand-maintained** | Cabinet churns a few times per term. President and VP change Jan 2029. Court changes on death or retirement. |
 | Justice photos | `lib/national.js` | supremecourt.gov, hotlinked from `justice_pictures/` | Static URLs, verified 22 Sept 2026 | Only on a Court change, same as the roster above. Each URL was matched against the justice's name in the source page's own `alt` attribute, the same standard used for governor photos. `PersonList`/`FaceAvatar` fall back to initials on image error. |
@@ -136,8 +136,12 @@ checking Ohio: one election (2028-11-07), a 2028 registration cutoff, no
 early-voting window.
 
 **Not fixed, needs a human on a date:**
-1. `lib/governors.js`: 36 governorships are decided on 3 November. Re-verify all
-   50 against NGA the week after (NGA is fetchable, so this is cheap).
+1. `lib/governors.js`: 36 governorships were decided on 3 November. **Done
+   28 Nov 2026:** sitting governors re-matched against NGA, and the 36 winners
+   recorded in `ELECTED_2026`, which switches each card on the day the winner
+   takes office (7 Dec 2026 for AK and HI, 1 Feb 2027 for the rest). Still to
+   do in February 2027: move the winners into `GOVERNORS` with NGA headshots
+   and the right `nextElection`, then delete `ELECTED_2026`.
 2. `lib/national.js`: congressional leadership is re-chosen when the new Congress
    seats in January 2027. House from house.gov; Senate is secondary-sourced.
 3. Primaries for 2027 and 2028 are not published, so the site lists only the
@@ -416,8 +420,9 @@ the open checks (polling links, dark theme and 375px in the live app).
 - **3 November 2026, Election Day:** nothing to do. The early-voting window and
   the banner's early-voting line go quiet by themselves, and the site switches
   to the 2028 general. Glance at `/officials` once on 4 November.
-- **Week of 9 November 2026:** ask Claude to re-verify all 50 governors against
-  NGA (36 governorships were decided on 3 November).
+- **Week of 9 November 2026:** governors re-verified against NGA on
+  28 November 2026, winners recorded in `ELECTED_2026`.
+- **February 2027:** fold `ELECTED_2026` into `GOVERNORS` with NGA headshots.
 - **January 2027:** ask Claude to re-check congressional leadership.
 - **Spring 2027:** re-check registration deadlines and polling links.
 - **Whenever published:** 2027 odd-year elections and 2028 primaries.
@@ -426,7 +431,8 @@ the open checks (polling links, dark theme and 375px in the live app).
 **Before and after November 2026:**
 1. Done 2026-09-21: elections are multi-cycle (`GENERALS`), see the maintenance
    cliff section for what that did and did not fix.
-2. Week of 9 November: re-verify all 50 governors against NGA.
+2. Done 28 Nov 2026: governors re-verified, 2026 winners in `ELECTED_2026`.
+   February 2027: fold them into `GOVERNORS`.
 3. January 2027: re-check congressional leadership.
 4. When published: 2027 odd-year elections and 2028 primary dates.
 5. Before November 2028: add 2030 to `GENERALS`.

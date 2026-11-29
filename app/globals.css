@@ -548,6 +548,8 @@ details[open] > summary .caret { transform: rotate(90deg); }
 .major-body > .rep-card,
 .major-body > .election-card,
 .major-body > .empty-note { margin-bottom: 14px; }
+/* Post-election notice above the election list, lib/elections.js TRANSITIONS. */
+.transition-note { margin-bottom: 14px; }
 
 /* Rep cards */
 .rep-card {

@@ -50,7 +50,8 @@ async function loadState(slug) {
   // District -1 matches no House seat, so this returns senators only. A state
   // page has no way to know which of a state's districts the reader lives in.
   const { senators } = await getFederalReps(code, -1);
-  const { elections, registrationUrl, pollingPlaceUrl, note } = getUpcomingElections(code, name);
+  const { elections, registrationUrl, pollingPlaceUrl, note, transition } =
+    getUpcomingElections(code, name);
 
   return {
     code,
@@ -60,6 +61,7 @@ async function loadState(slug) {
     registrationUrl,
     pollingPlaceUrl,
     note,
+    transition,
     governor: getGovernor(code),
     legislature: getLegislature(code),
     deadline: getRegistrationDeadline(code, name, elections)
@@ -122,6 +124,7 @@ export default async function StatePage({ params }) {
     registrationUrl,
     pollingPlaceUrl,
     note,
+    transition,
     governor,
     legislature,
     deadline
@@ -157,7 +160,11 @@ export default async function StatePage({ params }) {
     },
     governor && {
       q: `Who is the ${govRole} of ${name}?`,
-      a: `${governor.name} (${governor.party}) is the ${govRole} of ${name}.`
+      a: `${governor.name} (${governor.party}) is the ${govRole} of ${name}.${
+        governor.elect
+          ? ` ${governor.elect.name} (${governor.elect.party}) was elected on 3 November 2026 and takes office in ${governor.elect.takesOffice}.`
+          : ''
+      }`
     }
   ].filter(Boolean);
 
@@ -231,6 +238,11 @@ export default async function StatePage({ params }) {
             Upcoming elections
           </summary>
           <div className="major-body">
+            {transition && (
+              <div className="empty-note transition-note">
+                <p>{transition}</p>
+              </div>
+            )}
             {elections.length > 0 ? (
               elections.map((el) => (
                 <div className="election-card" key={el.date + el.name}>
