@@ -14,7 +14,7 @@ from, what rots and when, and what is deliberately not built yet.
 
 **Live:** https://democracy.xusall.com (primary) · xusdemocracy.com (legacy, still attached)
 **Repo:** github.com/henryadrianrozo/xusdemocracy · **Host:** Vercel project `xusdemocracy`
-**Stack:** Next.js 14 App Router, plain CSS, zero UI dependencies. No database. No accounts.
+**Stack:** Next.js 16 App Router, plain CSS, zero UI dependencies. No database. No accounts.
 
 ## The mission, in one line
 
