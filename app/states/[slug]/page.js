@@ -162,7 +162,7 @@ export default async function StatePage({ params }) {
       q: `Who is the ${govRole} of ${name}?`,
       a: `${governor.name} (${governor.party}) is the ${govRole} of ${name}.${
         governor.elect
-          ? ` ${governor.elect.name} (${governor.elect.party}) was elected on 3 November 2026 and takes office in ${governor.elect.takesOffice}.`
+          ? ` ${governor.elect.name} (${governor.elect.party}) was elected on November 3, 2026, and takes office on ${governor.elect.takesOffice}.`
           : ''
       }`
     }
