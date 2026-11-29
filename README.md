@@ -6,7 +6,7 @@ account, and your address is never stored.
 
 Live at **https://democracy.xusall.com**
 
-> **Working on this project?** Read [`CLAUDE.md`](./CLAUDE.md) first. It documents
+> **Working on this project?** Read [`AGENTS.md`](./AGENTS.md) first. It documents
 > every data source, what is live vs. hand-maintained, what expires in November
 > 2026, and what is deliberately not built yet.
 
@@ -99,7 +99,7 @@ Variables.
 - [EAC](https://www.eac.gov) and [CISA](https://www.cisa.gov/topics/election-security): election administration facts
 
 Provenance, verification dates, and known weak spots are tracked in
-[`CLAUDE.md`](./CLAUDE.md).
+[`AGENTS.md`](./AGENTS.md).
 
 ## Known limitations
 
