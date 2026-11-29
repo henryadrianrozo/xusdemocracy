@@ -69,7 +69,8 @@ async function loadState(slug) {
 }
 
 export async function generateMetadata({ params }) {
-  const data = await loadState(params.slug);
+  const { slug } = await params;
+  const data = await loadState(slug);
   if (!data) return {};
   const { name, deadline, elections } = data;
 
@@ -113,7 +114,8 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function StatePage({ params }) {
-  const data = await loadState(params.slug);
+  const { slug } = await params;
+  const data = await loadState(slug);
   if (!data) notFound();
 
   const {

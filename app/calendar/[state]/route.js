@@ -33,7 +33,8 @@ function escapeIcsText(text) {
 }
 
 export async function GET(request, { params }) {
-  const code = params.state?.replace(/\.ics$/i, '').toUpperCase();
+  const { state } = await params;
+  const code = state?.replace(/\.ics$/i, '').toUpperCase();
   const entry = Object.values(FIPS_TO_STATE).find(([abbr]) => abbr === code);
   if (!entry) {
     return new Response('Unknown state. Use a two-letter code, e.g. /calendar/ca', { status: 404 });
