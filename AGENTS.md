@@ -290,7 +290,7 @@ favicon, and no structured data before this.
 | `/sitemap.xml` | `app/sitemap.js` | 57 URLs: 5 core + 52 states. Submit this to Search Console and Bing. |
 | `/llms.txt` | `app/llms.txt/route.js` | Site map for language models, llmstxt.org convention. |
 | `/manifest.webmanifest` | `app/manifest.js` | |
-| `/icon.svg`, `/apple-icon` | `app/icon.svg`, `app/apple-icon.js` | |
+| `/icon.png`, `/apple-icon.png` | `app/icon.png`, `app/apple-icon.png` | XUsAll ring icon, drawn by `design/AppIcon/make_icon.swift` (`web_icons.sh` regenerates). |
 | `/opengraph-image` | `app/opengraph-image.js` | |
 
 **Things that will bite you if you forget them:**

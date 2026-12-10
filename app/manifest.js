@@ -14,13 +14,13 @@ export default function manifest() {
     start_url: '/',
     display: 'standalone',
     // Light is the default theme, so the install splash matches --bg from
-    // app/globals.css rather than the dark palette used by the icons.
+    // app/globals.css rather than the icon's white tile.
     background_color: '#faf8f4',
     theme_color: '#faf8f4',
     categories: ['government', 'education', 'news'],
     icons: [
-      { src: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
-      { src: '/apple-icon', type: 'image/png', sizes: '180x180' }
+      { src: '/icon.png', type: 'image/png', sizes: '512x512' },
+      { src: '/apple-icon.png', type: 'image/png', sizes: '180x180' }
     ]
   };
 }

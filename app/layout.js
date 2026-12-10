@@ -60,7 +60,7 @@ const siteSchema = {
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/icon.svg`,
+      logo: `${SITE_URL}/icon.png`,
       email: CONTACT_EMAIL,
       description: DESCRIPTION,
       parentOrganization: { '@type': 'Organization', name: 'XUsAll' },

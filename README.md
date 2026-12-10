@@ -60,7 +60,7 @@ app/robots.js            /robots.txt
 app/sitemap.js           /sitemap.xml (5 core pages + 52 states)
 app/llms.txt/route.js    /llms.txt, a site map for AI assistants
 app/manifest.js          /manifest.webmanifest
-app/icon.svg             Favicon; app/apple-icon.js is the iOS touch icon
+app/icon.png             Favicon; app/apple-icon.png is the iOS touch icon (design/AppIcon)
 app/opengraph-image.js   Social share card (do NOT set runtime = 'edge')
 components/Header.js     Centered wordmark, drawer nav, theme toggle
 components/RepCard.js    Official card + enlargeable portrait + .vcf export
